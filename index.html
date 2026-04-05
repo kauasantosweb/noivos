@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chá de Benção - Ivan e Ymna</title>
+
+  <style>
+    body { margin:0; font-family: 'Segoe UI', sans-serif; background:#f4f6fb; color:#2f3e55; }
+    .container { max-width:600px; margin:auto; padding:16px; }
+
+    .hero {
+      background: linear-gradient(135deg,#e8eef9,#f9fbff);
+      border-radius:20px;
+      padding:40px 20px;
+      text-align:center;
+      box-shadow:0 4px 15px rgba(0,0,0,0.05);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::before {
+      content:"🌸";
+      position:absolute;
+      font-size:60px;
+      top:10px;
+      left:15px;
+      opacity:0.3;
+    }
+
+    .hero::after {
+      content:"🌿";
+      position:absolute;
+      font-size:60px;
+      bottom:10px;
+      right:15px;
+      opacity:0.3;
+    }
+
+    .hero h1 { margin:0; color:#6b8bb6; font-size:28px; }
+    .hero h2 { margin:8px 0; font-weight:normal; }
+    .hero p { font-size:14px; }
+
+    .section { margin-top:20px; background:white; border-radius:20px; padding:15px; box-shadow:0 4px 10px rgba(0,0,0,0.05);}    
+    .section h3 { margin-top:0; color:#4a6fa5; }
+
+    .item { border:1px solid #eee; border-radius:12px; padding:10px; margin-bottom:10px; }
+
+    .links a { display:inline-block; margin:3px; padding:6px 10px; font-size:12px; border-radius:8px; background:#6b8bb6; color:white; text-decoration:none; }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="hero">
+  <h1>Ivan & Ymna</h1>
+  <h2>Chá de Benção</h2>
+  <p>Com muito amor, convidamos você para fazer parte desse momento especial 💙<br>
+  Escolha um presente nos links abaixo.</p>
+</div>
+
+<script>
+function gerarItem(nome, busca){
+  return `
+  <div class="item">
+    <strong>${nome}</strong>
+    <div class="links">
+      <a href="https://www.amazon.com.br/s?k=${busca}" target="_blank">Amazon</a>
+      <a href="https://www.magazineluiza.com.br/busca/${busca}/" target="_blank">Magalu</a>
+      <a href="https://lista.mercadolivre.com.br/${busca}" target="_blank">Mercado Livre</a>
+      <a href="https://shopee.com.br/search?keyword=${busca}" target="_blank">Shopee</a>
+    </div>
+  </div>`;
+}
+</script>
+
+<div class="section" id="arte"></div>
+<div class="section" id="forno"></div>
+<div class="section" id="mesa"></div>
+<div class="section" id="lar"></div>
+
+<script>
+const arte = [
+"Fuê","Colher de pau","Ralador de inox","Triturador de legumes","Espremedor de frutas","Amassador de batata","Copo medidor","Rolo de massas"
+];
+
+const forno = [
+"Assadeiras antiaderentes","Forma para pizza","Forma de bolo","Forma de pudim","Travessa refratária"
+];
+
+const mesa = [
+"Kit de sobremesa","Jogo de copos","Jogo de talheres","Jogo de churrasco","Vasilhas","Saleiro","Suporte para filtro de café","Descanso de panela"
+];
+
+const lar = [
+"Batedeira","Frigideira de ovos","Cortina para pia de cozinha","Cortina para janela de cozinha","Toalha de mesa","Tapetes para cozinha","Tapetes para banheiro","Panos de prato"
+];
+
+function render(titulo, lista, id){
+  let html = `<h3>${titulo}</h3>`;
+  lista.forEach(item => {
+    let busca = item.toLowerCase().replace(/ /g,'+');
+    html += gerarItem(item, busca);
+  });
+  document.getElementById(id).innerHTML = html;
+}
+
+render("Arte de Preparar", arte, "arte");
+render("🍰 Sabores do Forno", forno, "forno");
+render("🍽️ Mesa Posta & Servir", mesa, "mesa");
+render("🏡 Conforto & Essenciais do Lar", lar, "lar");
+
+</script>
+
+</div>
+</body>
+</html>
